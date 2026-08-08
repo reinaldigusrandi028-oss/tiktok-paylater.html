@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TikTok PayLater - Aplikasi Resmi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiVGlrVG9rIFBheUxhdGVyIiwic2hvcnRfbmFtZSI6IlRULVBsIiwic3RhcnRfdXJsIjoiLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiMwMDAiLCJ0aGVtZV9jb2xvciI6IiNGRTJDNTUifQ==">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tiktok: '#000000',
+                        primary: '#FE2C55',
+                        accent: '#25F4EE',
+                        neutral: '#F5F5F5',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        * { -webkit-tap-highlight-color: transparent; }
+        body { max-width: 480px; margin: 0 auto; min-height: 100vh; background: #f9f9f9; }
+        .app-shadow { box-shadow: 0 -2px 15px rgba(0,0,0,0.08); }
+        .bank-card { transition: all 0.25s ease; }
+        .bank-card.active { border-color: #FE2C55; background: rgba(254,44,85,0.05); transform: scale(1.02); }
+        .btn-pay { box-shadow: 0 4px 14px rgba(254,44,85,0.4); }
+        .fade-in { animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .status-bar { height: env(safe-area-inset-top); padding-top: env(safe-area-inset-top); }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-tiktok">
+    <!-- Layar HP Pembungkus -->
+    <div class="relative min-h-screen bg-white flex flex-col">
+        
+        <!-- Bar Status Atas -->
+        <div class="status-bar bg-tiktok text-white px-4 py-3 flex justify-between items-center text-sm">
+            <span>08:39</span>
+            <div class="flex items-center gap-1">
+                <i class="fa-solid fa-signal"></i>
+                <i class="fa-solid fa-wifi"></i>
+                <i class="fa-solid fa-battery-full"></i>
+            </div>
+        </div>
+
+        <!-- Header Aplikasi -->
+        <header class="bg-tiktok text-white px-5 py-4 flex items-center justify-between sticky top-0 z-50">
+            <div class="flex items-center gap-2">
+                <i class="fa-brands fa-tiktok text-accent text-2xl"></i>
+                <span class="text-lg font-bold">TikTok PayLater</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="showNotif()" class="relative">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full"></span>
+                </button>
+                <i class="fa-solid fa-user-circle text-lg"></i>
+            </div>
+        </header>
+
+        <!-- Konten Utama -->
+        <main class="flex-1 px-4 py-6 space-y-6 overflow-auto">
+
+            <!-- Kartu Saldo Utama -->
+            <section class="bg-gradient-to-br from-gray-900 to-black text-white rounded-2xl p-6 fade-in relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full -mr-10 -mt-10"></div>
+                <div class="absolute bottom-0 left-0 w-24 h-24 bg-accent/10 rounded-full -ml-8 -mb-8"></div>
+                
+                <p class="text-gray-300 text-sm">Total Saldo Digabungkan</p>
+                <h1 class="text-4xl font-bold mt-2 tracking-tight">Rp 6.500.000</h1>
+                
+                <div class="mt-7 grid grid-cols-2 gap-3">
+                    <div class="bg-white/10 backdrop-blur rounded-xl p-3">
+                        <p class="text-gray-300 text-xs">Tenor</p>
+                        <p class="font-semibold">6 Bulan</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur rounded-xl p-3">
+                        <p class="text-gray-300 text-xs">Angsuran/Bulan</p>
+                        <p class="font-semibold text-accent">Rp 1.000.000</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Jadwal Pembayaran -->
+            <section class="bg-white rounded-2xl p-5 app-shadow fade-in">
+                <h2 class="font-semibold text-lg mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-calendar-days text-primary"></i> Jadwal Angsuran
+                </h2>
+
+                <div class="space-y-3 text-sm">
+                    <div class="flex justify-between items-center p-3 bg-amber-50 border border-amber-100 rounded-xl">
+                        <div>
+                            <p class="font-medium">Bulan 1 — 08 Sep 2026</p>
+                            <p class="text-gray-500 text-xs">Jatuh tempo sebentar lagi</p>
+                        </div>
+                        <span class="font-bold text-primary">Rp 1.000.000</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center p-3 hover:bg-gray-50 rounded-xl">
+                        <div>
+                            <p class="font-medium">Bulan 2 — 08 Okt 2026</p>
+                        </div>
+                        <span class="font-medium">Rp 1.000.000</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center p-3 hover:bg-gray-50 rounded-xl">
+                        <div>
+                            <p class="font-medium">Bulan 3 — 08 Nov 2026</p>
+                        </div>
+                        <span class="font-medium">Rp 1.000.000</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center p-3 hover:bg-gray-50 rounded-xl">
+                        <div>
+                            <p class="font-medium">Bulan 4 — 08 Des 2026</p>
+                        </div>
+                        <span class="font-medium">Rp 1.000.000</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center p-3 hover:bg-gray-50 rounded-xl">
+                        <div>
+                            <p class="font-medium">Bulan 5 — 08 Jan 2027</p>
+                        </div>
+                        <span class="font-medium">Rp 1.000.000</span>
+                    </div>
+                    
+                    <div class="flex justify-between items-center p-3 bg-green-50 rounded-xl">
+                        <div>
+                            <p class="font-medium">Bulan 6 — 08 Feb 2027</p>
+                            <p class="text-gray-400 text-xs">Pembayaran Terakhir</p>
+                        </div>
+                        <span class="font-bold">Rp 1.500.000</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pilih Metode Pembayaran -->
+            <section class="bg-white rounded-2xl p-5 app-shadow fade-in">
+                <h2 class="font-semibold text-lg mb-5 flex items-center gap-2">
+                    <i class="fa-solid fa-building-columns text-accent"></i> Metode Pembayaran
+                </h2>
+
+                <div class="space-y-3">
+                    <label class="bank-card block border-2 border-gray-100 rounded-xl p-4 cursor-pointer" onclick="pilihMetode(this, 'BCA')">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-blue-600 text-white flex items-center justify-center rounded-lg font-black text-sm">BCA</div>
+                            <div class="flex-1">
+                                <p class="font-medium">Bank BCA</p>
+                                <p class="text-xs text-gray-500">Virtual Account / m-Banking</p>
+                            </div>
+                            <i class="fa-solid fa-check-circle text-primary opacity-0"></i>
+                        </div>
+                    </label>
+
+                    <label class="bank-card block border-2 border-gray-100 rounded-xl p-4 cursor-pointer" onclick="pilihMetode(this, 'BRI')">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-red-600 text-white flex items-center justify-center rounded-lg font-black text-sm">BRI</div>
+                            <div class="flex-1">
+                                <p class="font-medium">Bank BRI</p>
+                                <p class="text-xs text-gray-500">Virtual Account / BRImo</p>
+                            </div>
+                            <i class="fa-solid fa-check-circle text-primary opacity-0"></i>
+                        </div>
+                    </label>
+
+                    <label class="bank-card block border-2 border-gray-100 rounded-xl p-4 cursor-pointer" onclick="pilihMetode(this, 'Mandiri')">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-blue-800 text-white flex items-center justify-center rounded-lg font-black text-sm">MDR</div>
+                            <div class="flex-1">
+                                <p class="font-medium">Bank Mandiri</p>
+                                <p class="text-xs text-gray-500">Virtual Account / Livin'</p>
+                            </div>
+                            <i class="fa-solid fa-check-circle text-primary opacity-0"></i>
+                        </div>
+                    </label>
+
+                    <label class="bank-card block border-2 border-gray-100 rounded-xl p-4 cursor-pointer" onclick="pilihMetode(this, 'Bank Lain')">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-gray-700 text-white flex items-center justify-center rounded-lg">
+                                <i class="fa-solid fa-bank text-lg"></i>
+                            </div>
+                            <div class="flex-1">
+                                <p class="font-medium">Bank Lainnya</p>
+                                <p class="text-xs text-gray-500">BNI, CIMB, Danamon, dll</p>
+                            </div>
+                            <i class="fa-solid fa-check-circle text-primary opacity-0"></i>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Info VA Muncul Setelah Pilih -->
+                <div id="infoVA" class="mt-6 hidden bg-neutral rounded-xl p-5 border border-dashed border-gray-200 fade-in">
+                    <p class="text-gray-500 text-sm mb-2">Nomor Virtual Account <span id="namaBank">-</span>:</p>
+                    <p class="font-mono text-xl font-bold tracking-wider select-all" id="nomorVA">8810 7765 4321 0987</p>
+                    
+                    <div class="mt-4 flex gap-3">
+                        <button onclick="salinNomor()" class="flex-1 bg-gray-800 text-white py-2.5 rounded-lg text-sm font-medium flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-copy"></i> Salin Nomor
+                        </button>
+                        <button onclick="tampilBantuan()" class="flex-1 border border-gray-300 py-2.5 rounded-lg text-sm font-medium">
+                            <i class="fa-solid fa-circle-question"></i> Cara Bayar
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tombol Utama -->
+            <button id="btnBayar" disabled class="w-full btn-pay bg-gray-300 text-white py-4 rounded-xl font-bold text-lg transition-all mt-4" onclick="prosesBayar()">
+                <i class="fa-solid fa-shield-halved mr-2"></i> Pilih Metode Dulu
+            </button>
+
+            <!-- Info Keamanan -->
+            <p class="text-center text-gray-400 text-xs pb-4">
+                <i class="fa-solid fa-lock"></i> Transaksi terenkripsi & aman secara SSL
+            </p>
+        </main>
+
+        <!-- Navigasi Bawah -->
+        <nav class="bg-white border-t border-gray-100 px-2 py-3 flex justify-around text-xs app-shadow">
+            <a href="#" class="flex flex-col items-center text-primary">
+                <i class="fa-solid fa-home text-lg mb-1"></i> Beranda
+            </a>
+            <a href="#" class="flex flex-col items-center text-gray-400">
+                <i class="fa-solid fa-receipt text-lg mb-1"></i> Riwayat
+            </a>
+            <a href="#" class="flex flex-col items-center text-gray-400">
+                <i class="fa-solid fa-percent text-lg mb-1"></i> Promo
+            </a>
+            <a href="#" class="flex flex-col items-center text-gray-400">
+                <i class="fa-solid fa-user text-lg mb-1"></i> Akun
+            </a>
+        </nav>
+    </div>
+
+    <!-- Notifikasi Popup -->
+    <div id="popupNotif" class="fixed inset-0 bg-black/40 flex items-center justify-center z-[100] hidden fade-in">
+        <div class="bg-white rounded-2xl p-6 max-w-[85%] text-center shadow-2xl">
+            <div id="popupIkon" class="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 id="popupJudul" class="font-bold text-lg mb-2">Berhasil</h3>
+            <p id="popupTeks" class="text-gray-600 mb-5">Data telah disimpan.</p>
+            <button onclick="tutupPopup()" class="w-full bg-primary text-white py-3 rounded-xl font-medium">OK</button>
+        </div>
+    </div>
+
+    <script>
+        // Variabel Global
+        let metodeDipilih = null;
+
+        // Fungsi Pilih Bank
+        function pilihMetode(el, namaBank) {
+            // Hapus status lama
+            document.querySelectorAll('.bank-card').forEach(card => {
+                card.classList.remove('active');
+                card.querySelector('.fa-check-circle').classList.add('opacity-0');
+            });
+
+            // Aktifkan yang dipilih
+            el.classList.add('active');
+            el.querySelector('.fa-check-circle').classList.remove('opacity-0');
+            metodeDipilih = namaBank;
+
+            // Tampilkan info VA
+            const info = document.getElementById('infoVA');
+            info.classList.remove('hidden');
+            document.getElementById('namaBank').textContent = namaBank;
+            document.getElementById('nomorVA').textContent = `8810 ${Math.floor(Math.random()*9000)+1000} ${Math.floor(Math.random()*9000)+1000} ${Math.floor(Math.random()*9000)+1000}`;
+
+            // Aktifkan tombol bayar
+            const btn = document.getElementById('btnBayar');
+            btn.disabled = false;
+            btn.classList.remove('bg-gray-300');
+            btn.classList.add('bg-primary');
+            btn.innerHTML = `<i class="fa-solid fa-credit-card mr-2"></i> Bayar Rp 1.000.000`;
+        }
+
+        // Salin Nomor VA
+        function salinNomor() {
+            const nomor = document.getElementById('nomorVA').textContent.replace(/\s/g, '');
+            navigator.clipboard.writeText(nomor).then(() => {
+                tampilPopup('success', 'Disalin!', 'Nomor virtual account sudah disalin.');
+            });
+        }
+
+        // Proses Pembayaran
+        function prosesBayar() {
+            if (!metodeDipilih) return;
+            tampilPopup('info', 'Lanjutkan', `Siapkan pembayaran melalui ${metodeDipilih}. Pastikan nomor akun sesuai.`);
+        }
+
+        // Bantuan
+        function tampilBantuan() {
+            tampilPopup('info', 'Cara Pembayaran', '1. Buka aplikasi bank\n2. Pilih Transfer/VA\n3. Masukkan nomor yang disalin\n4. Cek nama & jumlah\n5. Konfirmasi.');
+        }
+
+        // Notifikasi
+        function showNotif() {
+            tampilPopup('info', 'Pemberitahuan', 'Jatuh tempo angsuran pertama 08 Sep 2026. Segera lakukan pembayaran.');
+        }
+
+        // Popup Umum
+        function tampilPopup(jenis, judul, teks) {
+            const popup = document.getElementById('popupNotif');
+            document.getElementById('popupJudul').textContent = judul;
+            document.getElementById('popupTeks').innerText = teks;
+            
+            const ikon = document.getElementById('popupIkon');
+            if (jenis === 'success') { ikon.className = 'w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4'; ikon.innerHTML = '<i class="fa-solid fa-check"></i>'; }
+            else { ikon.className = 'w-16 h-16 bg-blue-100 text-blue-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4'; ikon.innerHTML = '<i class="fa-solid fa-info"></i>'; }
+            
+            popup.classList.remove('hidden');
+        }
+
+        function tutupPopup() {
+            document.getElementById('popupNotif').classList.add('hidden');
+        }
+
+        // Dukungan install sederhana di HP
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:text/javascript,'.concat(
+                encodeURIComponent(`self.addEventListener('fetch', e=>e.respondWith(fetch(e.request)))`)
+            )).catch(()=>{});
+        }
+    </script>
+</body>
+</html>
